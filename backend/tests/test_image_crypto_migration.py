@@ -93,4 +93,4 @@ def test_mfa_independent_key_survives_signing_key_change(monkeypatch):
 
 def test_security_dependency_versions():
     assert version("pillow") == "13.0.0"
-    assert version("cryptography") == "49.0.0"
+    assert version("cryptography") == "50.0.0"

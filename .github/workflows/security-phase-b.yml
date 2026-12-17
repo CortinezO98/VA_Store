@@ -30,7 +30,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
+      - run: |
+          python -m pip install --disable-pip-version-check pip==26.2
+          python -m pip install -r requirements.txt
       - name: Security regressions (isolated SQLite)
         run: python -m pytest tests/test_user_lifecycle.py tests/test_profile_mfa.py -q
 
@@ -43,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - run: npm install
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
       - name: Compile admin (includes profile and MFA login)
         run: npm run build

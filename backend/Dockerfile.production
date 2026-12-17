@@ -5,7 +5,8 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends gcc default-libmysqlclient-dev pkg-config \
     && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt \
+RUN python -m pip install --disable-pip-version-check pip==26.2 --no-cache-dir \
+    && python -m pip install --no-cache-dir -r requirements.txt \
     && groupadd --system appgroup && useradd --system --gid appgroup --home /app appuser \
     && mkdir -p /app/uploads && chown -R appuser:appgroup /app
 COPY --chown=appuser:appgroup . .

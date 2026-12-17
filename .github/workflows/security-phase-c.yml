@@ -33,7 +33,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
+      - run: |
+          python -m pip install --disable-pip-version-check pip==26.2
+          python -m pip install -r requirements.txt
       - name: Security audit isolated tests
         run: python -m pytest tests/test_user_lifecycle.py tests/test_profile_mfa.py tests/test_security_audit.py tests/test_commercial_audit.py tests/test_commercial_change_audit.py -q
   admin-build:
@@ -45,6 +47,6 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
-          node-version: '20'
-      - run: npm install
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
       - run: npm run build

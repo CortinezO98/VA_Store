@@ -11,7 +11,8 @@ RUN apt-get update && apt-get install -y \
 
 # Dependencias Python
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install --disable-pip-version-check pip==26.2 --no-cache-dir \
+    && python -m pip install --no-cache-dir -r requirements.txt
 
 # Código fuente
 COPY . .
