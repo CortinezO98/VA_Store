@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { formatCOP } from '../../utils/currency'
 import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router-dom'
@@ -45,7 +46,7 @@ export default function AccountPage() {
 
   return (
     <div className="store-container store-section">
-      <PageHeading eyebrow="BIENVENIDO A HJSTOREVP" title="MI CUENTA"
+      <PageHeading eyebrow={`BIENVENIDO A ${BRAND.store_name.toUpperCase()}`} title="MI CUENTA"
         description="Tus compras, tus pedidos y toda tu información en un solo lugar." />
       <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
         <aside className="store-card lg:sticky lg:top-28" aria-label="Información de tu cuenta">
@@ -53,7 +54,7 @@ export default function AccountPage() {
             <UserRound size={26} strokeWidth={1.4}/>
           </div>
           <h2 className="font-black text-xl break-words">{user?.fullName || 'Mi perfil'}</h2>
-          <p className="text-neutral-500 text-sm mt-1 break-all">{user?.email || 'Cliente HJStoreVP'}</p>
+          <p className="text-neutral-500 text-sm mt-1 break-all">{user?.email || `Cliente ${BRAND.store_name}`}</p>
           <div className="border-t border-neutral-200 mt-6 pt-5 flex justify-between text-sm">
             <span className="text-neutral-500">Pedidos registrados</span>
             <strong>{orders.length}</strong>

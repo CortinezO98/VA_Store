@@ -1005,7 +1005,7 @@ def test_robots_disallows_development_crawling(client):
 def test_storefront_settings_are_public_and_superadmin_only(client, auth_headers):
     defaults = client.get("/api/v1/storefront-settings/public")
     assert defaults.status_code == 200
-    assert defaults.json()["store_name"] == "HJStoreVP"
+    assert defaults.json()["store_name"] == "Variedades Andrés"
     assert "contact_email" in defaults.json()
 
     no_token = client.get("/api/v1/storefront-settings/admin")

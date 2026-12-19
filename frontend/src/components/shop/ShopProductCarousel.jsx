@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -8,8 +9,8 @@ import ProductCard from './ProductCard'
  * as the catalog. This rail needs no manually uploaded promotional campaigns.
  */
 export default function ShopProductCarousel({
-  products = [], eyebrow = 'SELECCIÓN HJSTOREVP', title = 'DESCUBRE ALGO NUEVO',
-  description = 'Explora piezas que van con tu estilo.',
+  products = [], eyebrow = `SELECCIÓN ${BRAND.store_name.toUpperCase()}`, title = 'DESCUBRE ALGO NUEVO',
+  description = 'Explora productos para tus necesidades.',
   link = '/catalogo', sectionId,
 }) {
   const track = useRef(null)
@@ -32,7 +33,7 @@ export default function ShopProductCarousel({
       </div>
       <div className="store-editorial-rail-actions">
         <Link className="store-editorial-rail-viewall" to={link}>
-          VER COLECCIÓN <ArrowUpRight size={16} aria-hidden="true"/>
+          VER PRODUCTOS <ArrowUpRight size={16} aria-hidden="true"/>
         </Link>
         <button type="button" aria-label={`Desplazar ${title} a la izquierda`}
           onClick={() => move(-1)}><ChevronLeft size={20}/></button>
@@ -51,6 +52,6 @@ export default function ShopProductCarousel({
         <span className="store-editorial-rail-end-button">EXPLORAR CATÁLOGO <ArrowRight size={18}/></span>
       </Link>
     </div>
-    <div className="store-editorial-rail-bottom"><span>DESLIZA PARA DESCUBRIR</span><span>HJSTOREVP / COLOMBIA</span></div>
+    <div className="store-editorial-rail-bottom"><span>DESLIZA PARA DESCUBRIR</span><span>{BRAND.store_name.toUpperCase()} / COLOMBIA</span></div>
   </section>
 }

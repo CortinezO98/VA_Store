@@ -1,10 +1,11 @@
+import { INITIAL_CATEGORIES } from '../../config/categories'
 import { Outlet, Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
-import { ShoppingBag, UserRound, Search, Menu, X, Instagram, Heart } from 'lucide-react'
+import {ShoppingBag, UserRound, Search, Menu, X, Instagram, Heart, Facebook } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { categoriesApi, storefrontSettingsApi } from '../../services/api'
 import SearchOverlay from '../shop/SearchOverlay'
-import hjShield from '../../assets/hj-shield.svg'
+import { BRAND } from '../../config/brand'
 import MiniCartDrawer from '../shop/MiniCartDrawer'
 import { useCartStore, useAuthStore, useWishlistStore } from '../../store'
 
@@ -27,24 +28,20 @@ export default function ShopLayout() {
   })
   const logo = storeSettings.logo_url
   const logoSrc = logo?.startsWith('/') ? `${import.meta.env.VITE_API_URL || ''}${logo}` : logo
-  const storeName = storeSettings.store_name || 'HJStoreVP'
-  const { data: categories = [] } = useQuery({
+  const storeName = storeSettings.store_name || BRAND.store_name
+  const { data: categories = [], isSuccess: categoriesLoaded } = useQuery({
     queryKey: ['storefront-categories'],
     queryFn: () => categoriesApi.list().then((r) => r.data),
   })
   // La navegación principal no debe desaparecer mientras categorías se consultan.
   // Los enlaces conocidos no dependen de la consulta del catálogo.
-  const primaryCategories = [
-    { slug: 'gorras', name: 'Gorras' },
-    { slug: 'perfumes', name: 'Perfumes' },
-    { slug: 'relojes', name: 'Relojes' },
-    { slug: 'bolsos', name: 'Bolsos' },
-  ]
-  // El header siempre conserva los enlaces principales. La API alimenta
-  // las sugerencias del buscador, sin ocultar navegación mientras responde.
-  const navigationCategories = primaryCategories
-  const searchableCategories = categories.length
-    ? categories.filter(c => c.active !== false) : primaryCategories
+  const activeCategories = Array.isArray(categories)
+    ? categories.filter(c => c.active !== false) : []
+  // La API es la fuente de categorias administradas.
+  // Se conserva una navegacion inicial mientras se carga.
+  const navigationCategories = categoriesLoaded || activeCategories.length
+    ? activeCategories : INITIAL_CATEGORIES
+  const searchableCategories = navigationCategories
   const { isAuthenticated, logout } = useAuthStore()
   const navigate = useNavigate()
   const location = useLocation()
@@ -95,7 +92,7 @@ export default function ShopLayout() {
     <div className="min-h-screen flex flex-col bg-white text-black">
       <a href="#store-main-content" className="store-skip-link">Saltar al contenido principal</a>
       <div className="editorial-announcement">
-        {storeSettings.announcement || 'DESCUBRE LA NUEVA COLECCIÓN · ENVÍOS A TODO COLOMBIA'}
+        {storeSettings.announcement || BRAND.announcement}
       </div>
 
       <header className={`editorial-header ${headerTransparent ? "store-header-overlay" : ""} ${immersiveHeader ? "store-header-immersive" : ""}`}>
@@ -103,8 +100,7 @@ export default function ShopLayout() {
           <Link to="/" className="editorial-logo store-brand-lockup" aria-label={`${storeName}, inicio`}>
             {logoSrc ? <img src={logoSrc} alt={storeName} className="store-custom-header-logo" /> : (
               <>
-                <img src={hjShield} alt="" aria-hidden="true" className="store-brand-emblem" />
-                <span className="store-brand-name">STORE<small>VP</small></span>
+                <span className="store-brand-name">{BRAND.short_name}<small>{BRAND.short_suffix}</small></span>
               </>
             )}
           </Link>
@@ -164,53 +160,122 @@ export default function ShopLayout() {
         categories={searchableCategories} returnFocusRef={searchTriggerRef}/>
       <main id="store-main-content" tabIndex={-1} className="flex-1"><Outlet /></main>
 
-      <footer className="editorial-footer store-footer-compact">
+      <footer className="editorial-footer store-footer-compact va-footer">
         <div className="store-footer-main">
           <div className="store-footer-brand">
             <Link to="/" className="editorial-logo store-brand-lockup store-brand-light"
               aria-label={`${storeName}, volver al inicio`}>
-              <img src={hjShield} alt="" aria-hidden="true" className="store-brand-emblem" />
-              <span className="store-brand-name">STORE<small>VP</small></span>
+              {logoSrc ? <img src={logoSrc} alt={storeName} className="store-custom-header-logo va-footer-logo" /> : <span className="store-brand-name">{BRAND.short_name}<small>{BRAND.short_suffix}</small></span>}
             </Link>
-            <p>GORRAS Y ALGO MÁS</p>
+            <p>{BRAND.tagline}</p>
           </div>
-          <nav className="store-footer-primary-links" aria-label="Enlaces rápidos">
-            <Link to="/catalogo">Catálogo</Link>
+
+          <nav className="va-footer-col" aria-label="Enlaces rápidos">
+            <h2>Menú</h2>
+
+            <Link to="/">Inicio</Link>
+            <Link to="/catalogo">Tienda</Link>
             <Link to="/mi-cuenta">Mis pedidos</Link>
             <Link to="/carrito">Carrito</Link>
             <Link to="/favoritos">Favoritos</Link>
           </nav>
-          <div className="store-footer-contact" aria-label="Contacto y redes sociales">
-            {storeSettings.contact_email && (
-              <a href={`mailto:${storeSettings.contact_email}`} aria-label="Correo de contacto">Correo</a>
+
+          <div className="va-footer-col" aria-label="Contacto y redes sociales">
+            <h2>Contacto</h2>
+
+            {storeSettings.contact_address && (
+              <p>{storeSettings.contact_address}</p>
             )}
-            {storeSettings.contact_whatsapp && (
-              <a href={`https://wa.me/${String(storeSettings.contact_whatsapp).replace(/\D/g, '')}`}
-                target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            )}
-            {storeSettings.instagram_url && (
-              <a href={storeSettings.instagram_url} target="_blank"
-                rel="noopener noreferrer" aria-label="Instagram de la tienda">
-                <Instagram size={17} aria-hidden="true" /> Instagram
+
+            {storeSettings.contact_phone && (
+              <a href={`tel:${String(storeSettings.contact_phone).replace(/[^\d+]/g, '')}`}>
+                Cel: {storeSettings.contact_phone}
               </a>
             )}
-            {!storeSettings.contact_email && !storeSettings.contact_whatsapp && !storeSettings.instagram_url && (
-              <span>Compras y atención en Colombia</span>
+
+            {storeSettings.contact_email && (
+              <a href={`mailto:${storeSettings.contact_email}`}>
+                Correo: {storeSettings.contact_email}
+              </a>
             )}
+
+            {storeSettings.contact_hours && (
+              <p>Horarios: {storeSettings.contact_hours}</p>
+            )}
+
+            {storeSettings.contact_whatsapp && (
+              <a
+                className="va-whatsapp"
+                href={`https://wa.me/${String(storeSettings.contact_whatsapp).replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer">
+                Conversamos por WhatsApp
+              </a>
+            )}
+
+            {!storeSettings.contact_address &&
+             !storeSettings.contact_phone &&
+             !storeSettings.contact_email &&
+             !storeSettings.contact_whatsapp && (
+                <p>Información de contacto pendiente de configurar.</p>
+            )}
+
+            <div className="va-footer-social">
+
+              {storeSettings.facebook_url && (
+                <a href={storeSettings.facebook_url}
+                  target="_blank" rel="noopener noreferrer"><Facebook size={17} aria-hidden="true" /> 
+                  Facebook
+                </a>
+              )}
+
+              {storeSettings.instagram_url && (
+                <a href={storeSettings.instagram_url}
+                  target="_blank" rel="noopener noreferrer">
+                  <Instagram size={17} aria-hidden="true" /> Instagram
+                </a>
+              )}
+
+              {storeSettings.tiktok_url && (
+                <a href={storeSettings.tiktok_url}
+                  target="_blank" rel="noopener noreferrer">
+                  TikTok
+                </a>
+              )}
+
+            </div>
           </div>
-        </div>
-        <div className="store-footer-bottom">
-          <span className="store-footer-copyright">© {new Date().getFullYear()} {storeName}. Todos los derechos reservados.</span>
-          <nav aria-label="Información legal y políticas de la tienda">
-            {[
-              ['shipping_policy', 'Envíos', 'envios'],
-              ['returns_policy', 'Devoluciones', 'devoluciones'],
-              ['privacy_policy', 'Privacidad', 'privacidad'],
-              ['terms_policy', 'Términos', 'terminos'],
-            ].filter(([key]) => storeSettings[key]?.trim()).map(([, label, slug]) => (
-              <Link key={slug} to={`/politicas/${slug}`}>{label}</Link>
-            ))}
+
+          <nav className="va-footer-col"
+            aria-label="Información legal y políticas de la tienda">
+
+            <h2>Información legal</h2>
+
+            <Link to="/politicas/terminos">
+              Términos y condiciones
+            </Link>
+
+            <Link to="/politicas/envios">
+              Políticas de envío y devoluciones
+            </Link>
+
+            <Link to="/politicas/privacidad">
+              Tratamiento de datos
+            </Link>
+
+            <a href="https://www.sic.gov.co/"
+              target="_blank" rel="noopener noreferrer">
+              Superintendencia de Industria y Comercio
+            </a>
+
           </nav>
+        </div>
+
+        <div className="store-footer-bottom">
+          <span className="store-footer-copyright">
+            © {new Date().getFullYear()} {storeName}
+            {' · CF COMERCIAL ZOMAC S.A.S. · NIT 901563772-1 · Todos los derechos reservados.'}
+          </span>
         </div>
       </footer>
       <MiniCartDrawer open={cartOpen} onClose={closeCart}/>

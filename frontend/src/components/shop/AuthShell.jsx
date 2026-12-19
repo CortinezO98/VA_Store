@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { Link } from 'react-router-dom'
 import { ShieldCheck, ShoppingBag, ArrowLeft } from 'lucide-react'
 
@@ -5,8 +6,8 @@ export default function AuthShell({ eyebrow, headline, description, children }) 
   return (
     <div className="store-auth-shell">
       <aside className="store-auth-aside">
-        <Link to="/" className="editorial-logo !text-white" aria-label="Volver a HJStoreVP">
-          HJ<span>STORE</span><small>VP</small>
+        <Link to="/" className="editorial-logo !text-white" aria-label={`Volver a ${BRAND.store_name}`}>
+          {BRAND.short_name}<small>{BRAND.short_suffix}</small>
         </Link>
         <div>
           <p className="store-eyebrow !text-neutral-400">{eyebrow}</p>
@@ -15,7 +16,7 @@ export default function AuthShell({ eyebrow, headline, description, children }) 
         </div>
         <div className="hidden lg:flex gap-6 text-neutral-400 text-xs">
           <span className="inline-flex items-center gap-2"><ShieldCheck size={17}/> Compra con confianza</span>
-          <span className="inline-flex items-center gap-2"><ShoppingBag size={17}/> Tu estilo, a un clic</span>
+          <span className="inline-flex items-center gap-2"><ShoppingBag size={17}/> Tu tienda, a un clic</span>
         </div>
       </aside>
       <main className="store-auth-panel">

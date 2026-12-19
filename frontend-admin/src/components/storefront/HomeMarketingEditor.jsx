@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import ImageCropModal from '../products/ImageCropModal'
@@ -11,8 +12,8 @@ import { verifyUploadedImage } from '../../utils/verifyUploadedImage'
 const API_URL = import.meta.env.VITE_API_URL || ''
 const src = url => url?.startsWith('/') ? `${API_URL}${url}` : url
 const EMPTY_LOYALTY = {
-  image_url: '', mobile_image_url: '', eyebrow: 'HJSTOREVP / CLUB',
-  title: 'TU ESTILO TIENE BENEFICIOS', description: '',
+  image_url: '', mobile_image_url: '', eyebrow: BRAND.loyalty_eyebrow,
+  title: BRAND.loyalty_title, description: '',
   button_text: 'DESCUBRIR BENEFICIOS', link: '/mi-cuenta',
   active: false, starts_at: '', ends_at: '',
 }

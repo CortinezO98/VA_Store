@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { formatCOP } from '../../utils/currency'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useEffect } from 'react'
@@ -82,7 +83,7 @@ export default function PaymentConfirmationPage() {
   return (
     <div className="store-container store-section">
       <div className="max-w-2xl mx-auto py-8 sm:py-14 text-center">
-        <p className="store-eyebrow">HJSTOREVP / ESTADO DEL PEDIDO</p>
+        <p className="store-eyebrow">{BRAND.store_name.toUpperCase()} / ESTADO DEL PEDIDO</p>
         {isLoading && orderNumber ? (
           <div role="status" aria-live="polite" className="py-20">
             <LoaderCircle size={48} className="animate-spin mx-auto mb-6" strokeWidth={1.4}/>

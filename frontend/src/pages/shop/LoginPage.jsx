@@ -38,7 +38,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthShell eyebrow="TU CUENTA" headline={<>EL ESTILO<br/>ES PERSONAL.</>}
+    <AuthShell eyebrow="TU CUENTA" headline={<>TU TIENDA<br/>A UN CLIC.</>}
       description="Accede a tus pedidos, consulta tus compras y guarda todo en un mismo lugar.">
       <div className="store-auth-card">
         <LockKeyhole size={24} strokeWidth={1.5} aria-hidden="true" className="mb-5" />

@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { Outlet, NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, Package, Tag, Layers, ShoppingBag, Globe, MapPin, Users, UserCircle,
@@ -69,8 +70,8 @@ function writeStored(key, value) {
 
 function BrandMark({ collapsed }) {
   return collapsed
-    ? <span className="hj-brand-mono" aria-label="HJStoreVP">HJ<i>.</i></span>
-    : <span className="hj-brand-word">HJSTORE<small>VP</small><i>.</i></span>
+    ? <span className="hj-brand-mono" aria-label={BRAND.store_name}>{BRAND.short_name}<i>.</i></span>
+    : <span className="hj-brand-word">{BRAND.short_name}<small>{BRAND.short_suffix}</small><i>.</i></span>
 }
 
 function AdminNavigation({ items, counts, mobile, collapsed, onNavigate, openGroups, toggleGroup }) {
@@ -185,7 +186,7 @@ export default function AdminLayout() {
   const counts = { lowStock: lowStockCount }
 
   useEffect(() => { setMobileOpen(false) }, [location.pathname])
-  useEffect(() => { document.title = `${active?.label || 'Panel'} · HJStoreVP Admin` }, [active?.label])
+  useEffect(() => { document.title = `${active?.label || 'Panel'} · ${BRAND.store_name} Admin` }, [active?.label])
   useEffect(() => { writeStored('hj-admin-collapsed', collapsed) }, [collapsed])
   useEffect(() => { writeStored('hj-admin-groups', openGroups) }, [openGroups])
   // Abrir siempre el grupo del módulo actual.

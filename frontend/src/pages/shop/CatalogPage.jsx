@@ -30,7 +30,7 @@ function CrossSell({ category, collection }) {
   if (!choices.length) return null
   return <section className="hj-catalog-crosssell" aria-labelledby="hj-crosssell-title">
     <div className="hj-catalog-crosssell-heading"><div>
-      <h2 id="hj-crosssell-title">COMPLETA TU ESTILO<span>.</span></h2>
+      <h2 id="hj-crosssell-title">COMPLETA TU COMPRA<span>.</span></h2>
     </div><Link to="/catalogo">VER CATÁLOGO <ArrowRight size={15}/></Link></div>
     <div className="hj-catalog-crosssell-grid">
       {choices.map(product => <ProductCard key={product.id} product={product} catalogMode compact/>)}

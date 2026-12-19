@@ -31,6 +31,8 @@ const GROUPS = [
     fields: [
       ['contact_email', 'Correo electrónico'], ['contact_phone', 'Teléfono'],
       ['contact_whatsapp', 'WhatsApp (indicativo y números)'],
+      ['contact_address', 'Dirección comercial'],
+      ['contact_hours', 'Horario de atención'],
       ['instagram_url', 'Instagram (URL HTTPS)'],
       ['facebook_url', 'Facebook (URL HTTPS)'],
       ['tiktok_url', 'TikTok (URL HTTPS)'],
@@ -70,6 +72,8 @@ const normalizedHomeOrder = (value, custom = []) => {
   return sections
 }
 
+const POLICY_MAX_LENGTH = 30000
+const POLICY_MAX_BYTES = 60000
 const POLICY_FIELDS = new Set(['shipping_policy', 'returns_policy', 'privacy_policy', 'terms_policy'])
 const API_URL = import.meta.env.VITE_API_URL || ''
 const fileSrc = (value) => value?.startsWith('/') ? `${API_URL}${value}` : value
@@ -314,7 +318,7 @@ export default function StorefrontSettingsPage() {
                 {LONG_FIELDS.has(key) ?
                   <textarea id={`settings-${key}`} className="form-control"
                     rows={POLICY_FIELDS.has(key) ? 5 : 3}
-                    maxLength={POLICY_FIELDS.has(key) ? 12000 : 500}
+                    maxLength={POLICY_FIELDS.has(key) ? POLICY_MAX_LENGTH : 500}
                     value={form[key] || ''} onChange={event => change(key, event.target.value)} />
                   : <input id={`settings-${key}`} className="form-control"
                     type={key.includes('_email') ? 'email' : 'text'}
@@ -322,7 +326,8 @@ export default function StorefrontSettingsPage() {
                     value={form[key] || ''} onChange={event => change(key, event.target.value)} />
                 }
                 {POLICY_FIELDS.has(key) && <div className="form-text text-end">
-                  {(form[key] || '').length.toLocaleString('es-CO')} / 12.000 caracteres
+                  {(form[key] || '').length.toLocaleString('es-CO')} / {POLICY_MAX_LENGTH.toLocaleString('es-CO')} caracteres
+                {' · '}{new TextEncoder().encode(form[key] || '').length.toLocaleString('es-CO')} / {POLICY_MAX_BYTES.toLocaleString('es-CO')} bytes UTF-8
                 </div>}
                 {(key === 'logo_url' || key === 'hero_image_url') && <>
                   <div className="mt-3">

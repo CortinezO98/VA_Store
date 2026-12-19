@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, PackageCheck, Truck, CreditCard } from 'lucide-react'
@@ -120,21 +121,21 @@ export default function HomePage() {
         style={{ '--visual-shade': String((heroPresentation.overlay_opacity ?? 65)/100),
           '--visual-align': heroPresentation.text_align || 'left',
           '--visual-position': heroPresentation.text_position || 'center' }}
-        aria-label="Colección HJStoreVP">
+        aria-label={`Portada de ${BRAND.store_name}`}>
         <div className="store-home-hero-grid">
           <div className="store-home-hero-copy">
-            <div className="store-home-hero-kicker"><span className="store-home-hero-dot" aria-hidden="true" />{storeSettings.hero_eyebrow || 'HJSTOREVP · ESTILO PROPIO'}</div>
-            <h1>{storeSettings.hero_title || 'EL ESTILO NO SE EXPLICA. SE LLEVA.'}</h1>
-            <p>{storeSettings.hero_description || 'Gorras, perfumes, relojes y accesorios para construir tu propio estilo.'}</p>
+            <div className="store-home-hero-kicker"><span className="store-home-hero-dot" aria-hidden="true" />{storeSettings.hero_eyebrow || BRAND.hero_eyebrow}</div>
+            <h1>{storeSettings.hero_title || BRAND.hero_title}</h1>
+            <p>{storeSettings.hero_description || BRAND.hero_description}</p>
             <div className="store-home-hero-buttons">
               <Link to="/catalogo" className="store-home-hero-primary">
-                {storeSettings.hero_button || 'EXPLORAR COLECCIÓN'} <ArrowUpRight size={18} aria-hidden="true" />
+                {storeSettings.hero_button || BRAND.hero_button} <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <Link to="/catalogo?sort=newest" className="store-home-hero-secondary">
                 VER NOVEDADES <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
-            <span className="store-home-hero-footnote">SELECCIÓN DE ACCESORIOS · COLOMBIA</span>
+            <span className="store-home-hero-footnote">VARIEDAD DE PRODUCTOS · COLOMBIA</span>
           </div>
           <div className={`store-home-hero-art store-home-hero-carousel ${activeHeroImage ? 'has-image' : ''}`}
             onMouseEnter={() => carousel.setPaused(true)}
@@ -146,21 +147,21 @@ export default function HomePage() {
             aria-label="Carrusel de imágenes promocionales">
             {activeHeroImage ? (
               <img key={activeHeroImage} className="store-home-hero-carousel-image"
-                src={sourceUrl(activeHeroImage)} alt={`Imagen promocional ${carousel.index + 1} de HJStoreVP`}
+                src={sourceUrl(activeHeroImage)} alt={`Imagen promocional ${carousel.index + 1} de ${BRAND.store_name}`}
                 onError={() => setFailedHeroImages((previous) =>
                   previous.includes(activeHeroImage) ? previous : [...previous, activeHeroImage])}
                 decoding="async" loading="eager" fetchPriority="high" />
             ) : (
-              <div className="store-home-hero-fallback" aria-label="Identidad de HJStoreVP">
+              <div className="store-home-hero-fallback" aria-label={`Identidad de ${BRAND.store_name}`}>
                 <div className="store-home-hero-orbit" aria-hidden="true" />
-                <span className="store-home-hero-art-top">CURATED / HJSTOREVP</span>
+                <span className="store-home-hero-art-top">SELECCIÓN / VARIEDADES ANDRÉS</span>
                 <div className="store-home-hero-art-center">
-                  <span>ESTILO</span>
-                  <strong>PROPIO<span className="store-home-hero-art-period">.</span></strong>
+                  <span>TODO</span>
+                  <strong>PARA TI<span className="store-home-hero-art-period">.</span></strong>
                 </div>
                 <div className="store-home-hero-art-bottom">
-                  <span>DETAILS MAKE THE DIFFERENCE</span>
-                  <span>HJSTOREVP</span>
+                  <span>TODO EN UN SOLO LUGAR</span>
+                  <span>{BRAND.store_name}</span>
                 </div>
               </div>
             )}
@@ -190,11 +191,11 @@ export default function HomePage() {
             products={latestWithPhotos}
             eyebrow="01 / RECIÉN LLEGADOS"
             title="ACABAN DE LLEGAR."
-            description="Descubre las últimas referencias de nuestra colección."
+            description="Conoce los productos recién incorporados a nuestro catálogo."
             link="/catalogo?sort=newest" />
         ) : (
           <section className="editorial-products-section store-home-products">
-            <SectionHeading eyebrow="01 / LO ÚLTIMO EN HJSTOREVP"
+            <SectionHeading eyebrow="01 / NUEVOS PRODUCTOS"
               title="ACABAN DE LLEGAR" link="/catalogo?sort=newest" />
             {loadingNewest ? (
               <LoadingGrid count={4} />
@@ -220,11 +221,11 @@ export default function HomePage() {
         '--visual-shade': String((statementPresentation.overlay_opacity ?? 65)/100),
         '--visual-align': statementPresentation.text_align || 'left',
         '--visual-position': statementPresentation.text_position || 'center',
-      }} aria-label="Nuestra filosofía de estilo">
+      }} aria-label="Soluciones para tu hogar">
         <div className="store-home-statement-copy">
-          <span>NO ES SOLO UN ACCESORIO</span>
-          <h2>HAZ QUE TU<br />ESTILO HABLE.</h2>
-          <p>Una buena elección transforma lo cotidiano. Encuentra las piezas que van contigo.</p>
+          <span>SOLUCIONES PARA CADA DÍA</span>
+          <h2>TODO PARA<br />TU HOGAR.</h2>
+          <p>Encuentra productos prácticos para tu hogar, tu trabajo y tus actividades cotidianas.</p>
           <Link to="/catalogo" className="store-home-statement-link">
             DESCUBRIR PRODUCTOS <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
@@ -239,13 +240,13 @@ export default function HomePage() {
           {activeStatementImage ? (
             <img className="store-home-statement-image" key={activeStatementImage}
               src={sourceUrl(activeStatementImage)}
-              alt={`Imagen de campaña de estilo ${statementCarousel.index + 1}`}
+              alt={`Imagen de campaña comercial ${statementCarousel.index + 1}`}
               decoding="async" loading="lazy" fetchPriority="low"
               onError={() => setFailedStatementImages((current) =>
                 current.includes(activeStatementImage) ? current : [...current, activeStatementImage])}
             />
           ) : (
-            <div className="store-home-statement-mark" aria-hidden="true">HJ<span>VP</span></div>
+            <div className="store-home-statement-mark" aria-hidden="true">VA<span>.</span></div>
           )}
           {statementImages.length > 1 && (statementPlayback.show_navigation ?? true) && (
             <div className="store-home-statement-controls" aria-label="Carrusel de campaña">
@@ -262,8 +263,8 @@ export default function HomePage() {
       {(loadingFeatured || featuredError || featuredShowcase.length > 0) && (
         <section className="editorial-products-section store-home-featured"
           style={sectionStyle("featured")}>
-          <SectionHeading eyebrow="02 / SELECCIÓN HJSTOREVP"
-            title="PIEZAS QUE DESTACAN" link="/catalogo?featured=true" />
+          <SectionHeading eyebrow="02 / PRODUCTOS RECOMENDADOS"
+            title="PRODUCTOS DESTACADOS" link="/catalogo?featured=true" />
           {loadingFeatured ? (
             <LoadingGrid count={4} />
           ) : featuredError ? (
@@ -318,8 +319,8 @@ export default function HomePage() {
         {categoriesWithPhotos.length > 0 && (
           <div className="store-photo-category-feature">
             <div className="store-photo-category-title">
-              <span>ESTILO POR CATEGORÍA / HJSTOREVP</span>
-              <h2>ENCUENTRA LO QUE TE DEFINE.</h2>
+              <span>EXPLORA NUESTRAS CATEGORÍAS</span>
+              <h2>ENCUENTRA LO QUE NECESITAS.</h2>
               <p>Recorre nuestras categorías a través de las fotografías reales del catálogo.</p>
             </div>
             <div className="store-photo-category-tiles"
@@ -348,7 +349,7 @@ export default function HomePage() {
           {featuredCategories.map((category, index) => (
             <Link key={category.slug} to={`/catalogo?categoria=${encodeURIComponent(category.slug)}`} className="editorial-category-tile">
               <span className="editorial-category-number">{String(index + 1).padStart(2, '0')} / {String(featuredCategories.length).padStart(2, '0')}</span>
-              <div><h3>{category.name.toUpperCase()}</h3><p>{category.description || 'Encuentra tus favoritos en esta categoría'}</p></div>
+              <div><h3>{category.name}</h3><p>{category.description || 'Encuentra tus favoritos en esta categoría'}</p></div>
               <ArrowUpRight size={25} strokeWidth={1.4} />
             </Link>
           ))}
@@ -362,7 +363,7 @@ export default function HomePage() {
           '--visual-align': loyalty.text_align || 'left',
           '--visual-position': loyalty.text_position || 'bottom',
         }}
-          aria-label="Club de clientes HJStoreVP">
+          aria-label={`Club de clientes ${BRAND.store_name}`}>
           <picture className="store-loyalty-campaign-image">
             {loyalty.mobile_image_url && <source media="(max-width: 767px)"
               srcSet={sourceUrl(loyalty.mobile_image_url)}/>}
@@ -413,8 +414,8 @@ export default function HomePage() {
         </div>
       </section>
       <section className="editorial-closing store-home-closing" style={sectionStyle("closing")}>
-        <span>HJSTOREVP / ESTILO PROPIO</span>
-        <h2>ENCUENTRA TU SIGUIENTE FAVORITO.</h2>
+        <span>VARIEDADES ANDRÉS / VARIEDAD PARA TU VIDA</span>
+        <h2>DESCUBRE TODO LO QUE TENEMOS PARA TI.</h2>
         <Link to="/catalogo">DESCUBRIR PRODUCTOS <ArrowRight size={16}/></Link>
       </section>
     </div>

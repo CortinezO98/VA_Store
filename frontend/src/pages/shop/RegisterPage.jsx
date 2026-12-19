@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Eye, EyeOff, UserPlus } from 'lucide-react'
@@ -64,7 +65,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthShell eyebrow="ÚNETE A HJSTOREVP" headline={<>TU ESTILO<br/>COMIENZA AQUÍ.</>}
+    <AuthShell eyebrow={`ÚNETE A ${BRAND.store_name.toUpperCase()}`} headline={<>TODO LO QUE<br/>NECESITAS.</>}
       description="Crea una cuenta para consultar tus pedidos y vivir una experiencia de compra más sencilla.">
       <div className="store-auth-card">
         <UserPlus size={24} strokeWidth={1.5} aria-hidden="true" className="mb-5" />

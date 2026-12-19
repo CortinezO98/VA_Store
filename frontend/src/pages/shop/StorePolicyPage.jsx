@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { storefrontSettingsApi } from '../../services/api'
 
 const POLICIES = {
-  envios: ['shipping_policy', 'Política de envíos'],
+  envios: ['shipping_policy', 'Políticas de envío y devoluciones'],
   devoluciones: ['returns_policy', 'Cambios y devoluciones'],
   privacidad: ['privacy_policy', 'Tratamiento de datos personales'],
   terminos: ['terms_policy', 'Términos y condiciones'],
@@ -22,11 +22,13 @@ export default function StorePolicyPage() {
     <Link to="/" className="store-inline-link">Volver al inicio</Link>
   </main>
   const [key, title] = choice
-  const content = settings[key]?.trim()
+  const content = policy === 'envios'
+    ? [settings.shipping_policy?.trim(), settings.returns_policy?.trim()].filter(Boolean).join('\n\n')
+    : settings[key]?.trim()
   return <main className="store-container store-section">
     <h1 className="editorial-catalog-title">{title.toUpperCase()}</h1>
     {isLoading ? <p className="mt-6">Cargando…</p> :
-      content ? <div className="mt-8 max-w-4xl whitespace-pre-wrap break-words leading-8 text-neutral-700">{content}</div>
+      content ? <div className="va-policy-document whitespace-pre-wrap break-words">{content}</div>
         : <p className="mt-6 text-neutral-500">Esta política aún no está publicada.</p>}
     <Link to="/" className="store-inline-link mt-8 inline-block">Volver al inicio</Link>
   </main>

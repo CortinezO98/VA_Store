@@ -1,3 +1,4 @@
+from app.core.brand import BRAND_NAME
 from pydantic_settings import BaseSettings
 from pydantic import validator, field_validator, model_validator
 from typing import List, Literal, Optional
@@ -29,7 +30,7 @@ def require_https_provider_url(value: str) -> str:
 
 class Settings(BaseSettings):
     # ─── App ───────────────────────────────────────────────────
-    APP_NAME: str = "HJStoreVP API"
+    APP_NAME: str = BRAND_NAME + " API"
     APP_VERSION: str = "1.0.0"
     ENVIRONMENT: Literal["development", "test", "staging", "production"] = "production"
     DEBUG: bool = False

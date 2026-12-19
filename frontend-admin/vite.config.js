@@ -15,11 +15,11 @@ export default defineConfig({
     port: 5174,
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
+        target: process.env.VA_BACKEND_PROXY_TARGET || 'http://127.0.0.1:28000',
         changeOrigin: true,
       },
       '/uploads': {
-        target: 'http://localhost:8000',
+        target: process.env.VA_BACKEND_PROXY_TARGET || 'http://127.0.0.1:28000',
         changeOrigin: true,
       },
     },

@@ -1,0 +1,162 @@
+
+/* VA_Store: identidad corporativa del panel.
+   Conserva los tokens de error, exito, alerta e informacion. */
+
+:root {
+  --va-primary: #1a3c90;
+  --va-deep: #15244a;
+  --va-accent: #d7d700;
+  --va-surface: #e8eaee;
+
+  --hj-ink: var(--va-primary);
+  --hj-ink-2: var(--va-deep);
+  --hj-bg: var(--va-surface);
+  --hj-hover: #E1E9F7;
+  --hj-line: #DCE4F0;
+  --hj-accent: var(--va-primary);
+  --hj-accent-soft: #E1E9F7;
+}
+
+.admin-app-shell {
+  --bs-primary: var(--va-primary);
+  --bs-primary-rgb: 25,57,134;
+  --bs-link-color: var(--va-primary);
+  --bs-link-color-rgb: 25,57,134;
+  --bs-link-hover-color: var(--va-deep);
+  --bs-focus-ring-color: rgba(26,60,144,.24);
+}
+
+.admin-app-shell .admin-sidebar,
+.hj-login-side {
+  background: var(--va-deep);
+}
+
+.admin-app-shell .admin-sidebar-search-wrap {
+  background: #1B2B4D;
+  border-color: #304568;
+}
+
+.admin-app-shell .admin-sidebar-group-toggle {
+  color: #BCCDE5;
+}
+
+.admin-app-shell .admin-sidebar-link:hover,
+.admin-app-shell .admin-sidebar-store-link:hover {
+  background: #21345A;
+}
+
+.admin-app-shell .admin-sidebar-link-active,
+.admin-app-shell .admin-sidebar-link-active:hover {
+  background: var(--va-primary);
+  color: #FFFFFF;
+}
+
+.admin-app-shell .admin-sidebar-link-active::before {
+  background: var(--va-accent);
+}
+
+.admin-sidebar .hj-brand-word small,
+.admin-sidebar .hj-brand-word i,
+.admin-sidebar .hj-brand-mono i,
+.hj-login-side .hj-brand-word small,
+.hj-login-side .hj-brand-word i,
+.hj-login-side h1 i {
+  color: var(--va-accent);
+}
+
+.hj-login-side p.small {
+  color: #D9E4F7 !important;
+}
+
+.hj-login-card .btn-primary {
+  background: var(--va-primary);
+  border-color: var(--va-primary);
+  color: #FFFFFF;
+}
+
+.hj-login-card .btn-primary:hover:not(:disabled) {
+  background: var(--va-deep);
+  border-color: var(--va-deep);
+}
+
+.va-preview-band {
+  background: var(--va-deep);
+  color: #FFFFFF;
+}
+
+.va-preview-header {
+  background: var(--va-primary);
+  color: #FFFFFF;
+}
+
+/* VA07B-OFICIAL */
+:root {
+  --va-official-yellow: #d7d700;
+  --va-official-blue: #1a3c90;
+  --va-official-navy: #15244a;
+  --va-official-muted: #5c6680;
+  --va-official-gray: #e8eaee;
+  --va-official-white: #ffffff;
+}
+
+.admin-app-shell .admin-sidebar-desktop,
+.admin-app-shell .admin-sidebar {
+  background-color: var(--va-official-blue);
+}
+
+.admin-app-shell {
+  background-color: var(--va-official-gray);
+}
+
+
+/* VA07D-REFINAMIENTO */
+
+.hj-login.admin-app-shell {
+  background: var(--va-official-white);
+}
+
+.hj-login.admin-app-shell .hj-login-side {
+  background: var(--va-official-white);
+  color: var(--va-official-blue);
+  border-right: 1px solid var(--va-official-gray);
+}
+
+.hj-login.admin-app-shell .hj-login-side h1 {
+  color: var(--va-official-blue);
+}
+
+.hj-login.admin-app-shell .hj-login-side h1 i {
+  color: var(--va-official-yellow);
+}
+
+.hj-login.admin-app-shell .hj-login-side p {
+  color: var(--va-official-muted) !important;
+}
+
+.hj-login.admin-app-shell .hj-login-side .hj-brand-word {
+  color: var(--va-official-blue);
+  font-size: 38px !important;
+}
+
+.hj-login.admin-app-shell .hj-login-side .hj-brand-word small {
+  color: var(--va-official-navy);
+  font-size: 14px;
+}
+
+.hj-login.admin-app-shell .hj-login-main {
+  background: var(--va-official-gray);
+}
+
+.hj-login.admin-app-shell .hj-login-card {
+  max-width: 420px;
+}
+
+.hj-login.admin-app-shell .hj-login-card > .hj-brand-word {
+  color: var(--va-official-blue) !important;
+  font-size: 34px !important;
+}
+
+.hj-login.admin-app-shell .hj-login-card > .hj-brand-word small {
+  color: var(--va-official-navy) !important;
+  font-size: 12px;
+}

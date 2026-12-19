@@ -20,7 +20,7 @@ import { confirmAction } from '../components/ui/ConfirmDialog'
 const API_URL = import.meta.env.VITE_API_URL || ''
 const imageSrc = url => url?.startsWith('/') ? `${API_URL}${url}` : url
 const SECTIONS = [
-  ['newest','Recién llegados'],['statement','Campaña de estilo'],
+  ['newest','Recién llegados'],['statement','Campaña comercial'],
   ['featured','Productos destacados'],['campaigns','Campañas fotográficas'],
   ['personalized','Recomendaciones'],['visual','Bloques visuales'],
   ['categories','Categorías'],['loyalty','Banner de fidelización'],['services','Beneficios'],
@@ -329,7 +329,7 @@ export default function HomeStudioPage() {
       title="Recortar imagen para portada" onCancel={() => setCrop(null)} onConfirm={confirmCrop}/>}
     <header className="admin-page-intro d-flex flex-wrap justify-content-between gap-3 align-items-start">
       <div>
-        <p className="admin-page-kicker">HJSTOREVP / PRESENTACIÓN VISUAL</p>
+        <p className="admin-page-kicker">VARIEDADES ANDRÉS / PRESENTACIÓN VISUAL</p>
         <h1 className="admin-page-heading">Estudio visual del inicio</h1>
         <p className="admin-page-description">Edita, revisa y publica la portada sin modificar el código de la tienda.</p>
       </div>
@@ -534,7 +534,7 @@ export default function HomeStudioPage() {
           {selected === 'statement' && <div>
             <BannerPresentationControls value={draft.statement_presentation}
               onChange={next => update('statement_presentation', next)}/>
-            <CarouselPlaybackControls title="Carrusel de campaña de estilo"
+            <CarouselPlaybackControls title="Carrusel de campaña comercial"
               value={draft.statement_carousel_settings}
               onChange={next => update('statement_carousel_settings', next)}/>
           </div>}
@@ -596,9 +596,9 @@ export default function HomeStudioPage() {
             onBusyChange={setUploading} libraryImages={libraryImages}
             onChange={blocks => update('homepage_visual_blocks',blocks)}/>}
           {!['hero','visual','campaigns','categories','loyalty','statement'].includes(selected) && !selected.startsWith('custom:') && <div>
-            <p className="text-secondary">Esta sección utiliza los componentes comerciales actuales de HJStoreVP.
+            <p className="text-secondary">Esta sección utiliza los componentes comerciales actuales de Variedades Andrés.
               Puedes cambiar su orden o visibilidad desde el panel superior, sin afectar sus datos.</p>
-            {(selected === 'statement') && <p className="small">Las imágenes del carrusel de estilo siguen disponibles en
+            {(selected === 'statement') && <p className="small">Las imágenes del carrusel comercial siguen disponibles en
               <Link to="/configuracion-tienda"> Configuración de tienda</Link>.</p>}
           </div>}
         </div>

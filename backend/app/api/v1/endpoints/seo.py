@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse, Response
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.brand import BRAND_NAME
 from app.db.session import get_db
 from app.models.models import Category, Product, ProductImage, Inventory
 from app.api.v1.endpoints.variants import variant_snapshot
@@ -120,8 +121,8 @@ def share_product(slug: str, db: Session = Depends(get_db)):
     origin = store_origin()
     url = canonical(product_path(product.slug))
     share_url = canonical("/share/product/" + quote(slug, safe=""))
-    description = " ".join((product.description or f"Descubre {product.name} en HJStoreVP.").split())[:160]
-    title = f"{product.name} | HJStoreVP"
+    description = " ".join((product.description or f"Descubre {product.name} en {BRAND_NAME}.").split())[:160]
+    title = f"{product.name} | {BRAND_NAME}"
     img = _primary_image(db, product)
     variants = [v for v in product.variants if v.active]
     stock = _stock(db, product)
@@ -157,7 +158,7 @@ def share_product(slug: str, db: Session = Depends(get_db)):
 <script type="application/ld+json">{structured}</script>
 </head><body>
 <main><h1>{html.escape(product.name)}</h1><p>{html.escape(description)}</p>
-<p><a href="{html.escape(url, quote=True)}">Ver producto en HJStoreVP</a></p></main>
+<p><a href="{html.escape(url, quote=True)}">Ver producto en {html.escape(BRAND_NAME)}</a></p></main>
 <script>window.location.replace({json.dumps(url)});</script>
 </body></html>"""
     return HTMLResponse(result, headers={"Cache-Control": "public, max-age=300"})

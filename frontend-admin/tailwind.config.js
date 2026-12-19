@@ -3,11 +3,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Identidad HJStoreVP: negro, blanco y rojo de marca.
+        // Paleta corporativa VA_Store.
         brand: {
-          50: '#F6F6F5', 100: '#EDEDEA', 200: '#DADAD6', 300: '#B5B5B0',
-          400: '#8A8A85', 500: '#5C5C58', 600: '#0A0A0A', 700: '#2A2A2A',
-          800: '#171717', 900: '#0A0A0A', 950: '#000000',
+          50: '#e8eaee',
+          100: '#E1E9F7',
+          200: '#C5D5EF',
+          300: '#9DB6E1',
+          400: '#7595D2',
+          500: '#4269B6',
+          600: '#1a3c90',
+          700: '#17316D',
+          800: '#132751',
+          900: '#15244a',
+          950: '#0A1329',
         },
         accent: { DEFAULT: '#E1141E', soft: '#FDECEC' },
       },

@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -60,7 +61,7 @@ export default function CustomerEngagement() {
   }
   return <div className="space-y-5" aria-label="Fidelización y comunicación">
     <section className="store-card space-y-4">
-      <h2 className="font-black text-lg flex items-center gap-2"><Gift size={20}/> MIS PUNTOS HJSTOREVP</h2>
+      <h2 className="font-black text-lg flex items-center gap-2"><Gift size={20}/> MIS PUNTOS {BRAND.store_name.toUpperCase()}</h2>
       {pointsLoading?<p role="status">Consultando puntos…</p>:loyalty?<div>
         <p className="text-3xl font-black">{loyalty.points} <span className="text-sm text-neutral-500">puntos</span></p>
         <p className="text-sm text-neutral-600 mt-2">Nivel {loyalty.tier?.toUpperCase()}</p>
@@ -88,7 +89,7 @@ export default function CustomerEngagement() {
         <label className="flex gap-3 items-start text-sm">
           <input type="checkbox" checked={preferences.marketing_email_opt_in} disabled={optIn.isPending}
             onChange={e=>saveConsent('marketing_email_opt_in',e.target.checked)}/>
-          <span>Quiero recibir ofertas y novedades comerciales de HJStoreVP.</span>
+          <span>Quiero recibir ofertas y novedades comerciales de {BRAND.store_name}.</span>
         </label>
         <p className="text-xs text-neutral-500 flex items-center gap-2"><BellOff size={14}/> Ninguna campaña se envía automáticamente sin configurar el servicio.</p>
       </>:<p role="alert" className="text-sm text-red-700">No fue posible consultar tus preferencias.</p>}

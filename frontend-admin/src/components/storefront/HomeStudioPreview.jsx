@@ -1,9 +1,10 @@
+import { BRAND } from '../../config/brand'
 import { ArrowUpRight, ShoppingBag, Search, UserRound } from 'lucide-react'
 
 const API_URL = import.meta.env.VITE_API_URL || ''
 const src = value => value?.startsWith('/') ? `${API_URL}${value}` : value
 const LABELS = {
-  newest: 'ACABAN DE LLEGAR', statement: 'HAZ QUE TU ESTILO HABLE',
+  newest: 'ACABAN DE LLEGAR', statement: 'TODO PARA TU HOGAR',
   featured: 'PRODUCTOS DESTACADOS', campaigns: 'COLECCIONES Y CAMPAÑAS',
   personalized: 'ELEGIDOS PARA TI', visual: 'CAMPAÑAS ESPECIALES',
   categories: 'EXPLORA POR CATEGORÍA', loyalty: 'CLUB DE CLIENTES', services: 'BENEFICIOS',
@@ -84,11 +85,11 @@ export default function HomeStudioPreview({ draft, mobile = false, onSelect, sel
   return <div className="bg-white text-black mx-auto overflow-hidden"
     style={{ maxWidth: mobile ? 375 : 1000, width: '100%', boxShadow: '0 12px 42px #0002',
       fontFamily: 'Arial, sans-serif', fontSize: mobile ? 12 : 14 }}>
-    <div className="text-center text-white bg-black py-2" style={{ fontSize: 9, letterSpacing: 2 }}>
-      HJSTOREVP · ESTILO PROPIO
+    <div className="text-center text-white va-preview-band py-2" style={{ fontSize: 9, letterSpacing: 2 }}>
+      {BRAND.announcement}
     </div>
-    <div className="d-flex align-items-center justify-content-between px-3 py-3 border-bottom">
-      <strong style={{ letterSpacing: -1, fontSize: mobile ? 18 : 25 }}>HJ STOREVP</strong>
+    <div className="d-flex align-items-center justify-content-between px-3 py-3 border-bottom va-preview-header">
+      <strong style={{ letterSpacing: -1, fontSize: mobile ? 18 : 25 }}>{BRAND.short_name} {BRAND.short_suffix}</strong>
       {!mobile && <div className="fw-bold" style={{ fontSize: 10, letterSpacing: 1 }}>
         INICIO　CATÁLOGO　NOVEDADES　DESTACADOS
       </div>}
@@ -96,7 +97,7 @@ export default function HomeStudioPreview({ draft, mobile = false, onSelect, sel
     </div>
     <button type="button" onClick={event => click('hero', event)} className="w-100 text-start border-0 p-0"
       aria-label="Seleccionar banner principal" style={{ outline: selected === 'hero' ? '3px solid #E1141E' : 'none',
-        outlineOffset: -3, background: '#171717', color: '#fff' }}>
+        outlineOffset: -3, background: 'var(--va-deep)', color: '#fff' }}>
       <div className="position-relative overflow-hidden d-flex"
         style={{ height: mobile ? 400 : 370,
           alignItems: ({top:'flex-start',center:'center',bottom:'flex-end'})[heroPresentation.text_position || 'center'] }}>
@@ -107,7 +108,7 @@ export default function HomeStudioPreview({ draft, mobile = false, onSelect, sel
               opacity:mobile ? .18 : 1, color:'#171717', overflow:'hidden' }}>
             <span style={{ fontWeight:950, fontSize:mobile ? 65 : 75,
               letterSpacing:-5, transform:'rotate(-8deg)', lineHeight:.9,
-              textAlign:'center' }}>ESTILO<br/>PROPIO<span style={{color:'#dc2626'}}>.</span></span>
+              textAlign:'center' }}>TODO<br/>PARA TI<span style={{color:'#1a3c90'}}>.</span></span>
           </div>}
         {heroImage && <div className="position-absolute w-100 h-100"
           style={{ background: `linear-gradient(90deg,rgba(0,0,0,${(heroPresentation.overlay_opacity ?? 65)/100}),transparent)` }}/>}
@@ -120,7 +121,7 @@ export default function HomeStudioPreview({ draft, mobile = false, onSelect, sel
           <h1 data-studio-field="hero_title" style={{ fontFamily:'Impact, Arial Narrow, sans-serif',
             fontSize: mobile ? 38 : 48, fontWeight:900, lineHeight:1,
             margin:'10px 0', textTransform:'uppercase' }}>
-            {draft.hero_title || 'ESTILO PROPIO'}
+            {draft.hero_title || BRAND.hero_title}
           </h1>
           <p data-studio-field="hero_description">{draft.hero_description}</p>
           <span data-studio-field="hero_button" className="d-inline-flex align-items-center gap-2 px-3 py-2 bg-white text-black fw-bold">
@@ -172,9 +173,9 @@ export default function HomeStudioPreview({ draft, mobile = false, onSelect, sel
           style={{ flex: 1, textAlign: statementPresentation.text_align || 'left',
             justifyContent: ({left:'flex-start',center:'center',right:'flex-end'})[statementPresentation.text_align || 'left'],
             alignItems: ({top:'flex-start',center:'center',bottom:'flex-end'})[statementPresentation.text_position || 'center'] }}>
-          <strong style={{ fontSize: mobile ? 22 : 36, lineHeight: 1 }}>HAZ QUE TU ESTILO HABLE.</strong>
+          <strong style={{ fontSize: mobile ? 22 : 36, lineHeight: 1 }}>TODO PARA TU HOGAR.</strong>
         </div>
-        {statementImage && <img src={src(statementImage)} alt="Campaña de estilo"
+        {statementImage && <img src={src(statementImage)} alt="Campaña comercial"
           style={{ width: '45%', height: mobile ? 170 : 255, objectFit: 'cover' }}/>}
       </div> :
       id === 'campaigns' ? banners.length > 0 && <div className="p-3">
@@ -236,13 +237,13 @@ export default function HomeStudioPreview({ draft, mobile = false, onSelect, sel
       <div className="p-3" style={{ background: id === 'categories' || id === 'closing' ? '#f2f2f2' : '#fff' }}>
         <h2 className="fw-bold" style={{ fontSize: mobile ? 17 : 25 }}>{LABELS[id]}</h2>
         <p className="text-secondary small mb-0">
-          {id === 'categories' ? 'GORRAS · PERFUMES · RELOJES · ACCESORIOS' :
+          {id === 'categories' ? 'ELECTRODOMÉSTICOS · HOGAR · FERRETERÍA · DEPORTES · PAPELERÍA · REPUESTOS' :
             id === 'services' ? 'Envíos a Colombia · Opciones de pago · Seguimiento de pedidos' :
             id === 'faq' ? '¿Cómo puedo realizar una compra? · ¿Hacen envíos?' :
             'DESCUBRIR PRODUCTOS'}
         </p>
       </div>}
     </button>)}
-    <div className="text-white bg-black p-4" style={{ fontSize: 10 }}>HJSTOREVP · CATÁLOGO · CONTACTO · POLÍTICAS</div>
+    <div className="text-white va-preview-band p-4" style={{ fontSize: 10 }}>{BRAND.store_name} · CATÁLOGO · CONTACTO · POLÍTICAS</div>
   </div>
 }

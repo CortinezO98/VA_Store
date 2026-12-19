@@ -19,6 +19,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.core.deps import require_super_admin
 from app.core.config import settings
+from app.core.brand import BRAND
 from app.api.v1.endpoints.images import normalize_image, MAX_SIZE_BYTES
 from app.db.session import get_db
 from app.models.models import StorefrontSettings, User, Product, Category, StorefrontVisualBlock
@@ -65,13 +66,13 @@ HOMEPAGE_SECTION_IDS = (
 )
 
 DEFAULTS = {
-    "store_name": "HJStoreVP",
-    "tagline": "Estilo propio",
-    "announcement": "DESCUBRE LA NUEVA COLECCIÓN · ENVÍOS A TODO COLOMBIA",
-    "hero_eyebrow": "HJSTOREVP / NUEVA TEMPORADA",
-    "hero_title": "EL ESTILO NO SE EXPLICA. SE LLEVA.",
-    "hero_description": "Una selección de gorras, perfumes, relojes y accesorios para marcar tu propio ritmo.",
-    "hero_button": "EXPLORAR COLECCIÓN",
+    "store_name": BRAND["store_name"],
+    "tagline": BRAND["tagline"],
+    "announcement": BRAND["announcement"],
+    "hero_eyebrow": BRAND["hero_eyebrow"],
+    "hero_title": BRAND["hero_title"],
+    "hero_description": BRAND["hero_description"],
+    "hero_button": BRAND["hero_button"],
     "hero_image_url": "",
     "hero_images": [],
     "statement_images": [],
@@ -90,10 +91,12 @@ DEFAULTS = {
     "contact_email": "",
     "contact_phone": "",
     "contact_whatsapp": "",
+    "contact_address": "",
+    "contact_hours": "",
     "instagram_url": "",
     "facebook_url": "",
     "tiktok_url": "",
-    "footer_description": "Una selección con carácter. Gorras, perfumes, relojes y accesorios para todos los estilos.",
+    "footer_description": BRAND["footer_description"],
     "shipping_policy": "",
     "returns_policy": "",
     "privacy_policy": "",
@@ -221,8 +224,8 @@ class HomepageCategoryTile(BaseModel):
 class HomepageLoyaltyBanner(BaseModel):
     image_url: str = Field(default="", max_length=500)
     mobile_image_url: str = Field(default="", max_length=500)
-    eyebrow: str = Field(default="HJSTOREVP / CLUB", max_length=80)
-    title: str = Field(default="TU ESTILO TIENE BENEFICIOS", max_length=110)
+    eyebrow: str = Field(default=BRAND["loyalty_eyebrow"], max_length=80)
+    title: str = Field(default=BRAND["loyalty_title"], max_length=110)
     description: str = Field(default="", max_length=260)
     button_text: str = Field(default="DESCUBRIR BENEFICIOS", max_length=45)
     link: str = Field(default="/mi-cuenta", max_length=300)
@@ -359,14 +362,16 @@ class SettingsPayload(BaseModel):
     contact_email: str = Field(max_length=254)
     contact_phone: str = Field(max_length=50)
     contact_whatsapp: str = Field(max_length=30)
+    contact_address: str = Field(default="", max_length=240)
+    contact_hours: str = Field(default="", max_length=120)
     instagram_url: str = Field(max_length=300)
     facebook_url: str = Field(max_length=300)
     tiktok_url: str = Field(max_length=300)
     footer_description: str = Field(max_length=500)
-    shipping_policy: str = Field(max_length=12000)
-    returns_policy: str = Field(max_length=12000)
-    privacy_policy: str = Field(max_length=12000)
-    terms_policy: str = Field(max_length=12000)
+    shipping_policy: str = Field(max_length=30000)
+    returns_policy: str = Field(max_length=30000)
+    privacy_policy: str = Field(max_length=30000)
+    terms_policy: str = Field(max_length=30000)
 
     @field_validator("hero_images", "statement_images")
     @classmethod
@@ -399,6 +404,8 @@ class SettingsPayload(BaseModel):
         value = value.strip()
         if "\x00" in value:
             raise ValueError("No se aceptan caracteres de control")
+        if info.field_name in {"shipping_policy", "returns_policy", "privacy_policy", "terms_policy"} and len(value.encode("utf-8")) > 60000:
+            raise ValueError("El documento supera el limite de 60000 bytes UTF-8")
         if info.field_name in {"hero_image_url", "logo_url"} and value:
             from urllib.parse import urlsplit
             if value.startswith("/uploads/branding/") and ".." not in value and "\\" not in value:

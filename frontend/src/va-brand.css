@@ -1,0 +1,457 @@
+
+/* VA_Store: capa visual corporativa.
+   No altera la estructura ni los estados semanticos. */
+
+:root {
+  --va-primary: #1a3c90;
+  --va-deep: #15244a;
+  --va-accent: #d7d700;
+  --va-surface: #e8eaee;
+  --va-white: #FFFFFF;
+
+  --store-ink: var(--va-deep);
+  --store-surface: var(--va-surface);
+  --store-line: #DCE4F0;
+}
+
+.editorial-announcement {
+  background: var(--va-surface);
+  color: var(--va-deep);
+}
+
+/* Encabezado normal. Se conserva la variante transparente. */
+.editorial-header:not(.store-header-overlay) {
+  background: var(--va-primary);
+  border-bottom-color: var(--va-primary);
+}
+
+.editorial-header:not(.store-header-overlay) .editorial-logo,
+.editorial-header:not(.store-header-overlay) .store-brand-name,
+.editorial-header:not(.store-header-overlay) .editorial-nav a,
+.editorial-header:not(.store-header-overlay) .editorial-actions > a,
+.editorial-header:not(.store-header-overlay) .editorial-actions > button {
+  color: var(--va-white);
+}
+
+.editorial-header .store-brand-name small,
+.editorial-header .editorial-nav a.editorial-sale {
+  color: var(--va-accent);
+}
+
+.editorial-header .editorial-nav a:hover {
+  color: var(--va-accent);
+}
+
+.editorial-header:not(.store-header-overlay)
+.editorial-actions > a:hover,
+.editorial-header:not(.store-header-overlay)
+.editorial-actions > button:hover {
+  background: rgba(255,255,255,.12);
+  color: var(--va-white);
+}
+
+.editorial-header .editorial-bag > span {
+  background: var(--va-accent);
+  color: var(--va-deep);
+}
+
+.editorial-header .editorial-mobile-nav {
+  background: var(--va-white);
+  color: var(--va-deep);
+}
+
+.editorial-header .editorial-mobile-nav a,
+.editorial-header .editorial-mobile-nav button {
+  color: var(--va-deep);
+}
+
+/* Portada y botones comerciales. */
+.store-home-hero:not(.store-home-hero--immersive) {
+  background: var(--va-deep);
+}
+
+.store-home-hero-dot {
+  background: var(--va-accent);
+}
+
+.store-home-hero-kicker {
+  color: var(--va-white);
+}
+
+.store-home-hero-footnote {
+  color: #C5D5EF;
+}
+
+.store-home-hero-primary {
+  background: var(--va-accent);
+  color: var(--va-deep);
+}
+
+.store-home-hero-primary:hover {
+  background: #F5E65C;
+  color: var(--va-deep);
+}
+
+.store-home-hero-art:not(.has-image),
+.store-home-hero-fallback {
+  background: var(--va-surface);
+  color: var(--va-primary);
+}
+
+.store-home-hero-art-period {
+  color: var(--va-primary);
+}
+
+.store-button-dark,
+.store-home-statement-link,
+.editorial-closing > a {
+  background: var(--va-primary);
+  color: var(--va-white);
+}
+
+.store-button-dark:hover,
+.store-home-statement-link:hover,
+.editorial-closing > a:hover {
+  background: var(--va-deep);
+  color: var(--va-white);
+}
+
+.store-checkout-progress .is-current {
+  color: var(--va-primary);
+  border-bottom-color: var(--va-primary);
+}
+
+.store-checkout-progress .is-current strong {
+  background: var(--va-primary);
+  border-color: var(--va-primary);
+}
+
+.store-input:focus {
+  border-color: var(--va-primary);
+}
+
+.editorial-closing {
+  background: var(--va-surface);
+}
+
+.store-auth-aside,
+.editorial-footer.store-footer-compact {
+  background: var(--va-deep);
+}
+
+.store-brand-light .store-brand-name small {
+  color: var(--va-accent);
+}
+
+.store-footer-primary-links a:hover,
+.store-footer-contact a:hover,
+.store-footer-bottom a:hover {
+  color: var(--va-accent);
+}
+
+.editorial-header :focus-visible {
+  outline: 2px solid var(--va-accent);
+  outline-offset: 3px;
+}
+
+.editorial-mobile-nav :focus-visible {
+  outline-color: var(--va-primary);
+}
+
+/* VA07B-OFICIAL */
+:root {
+  --va-official-yellow: #d7d700;
+  --va-official-blue: #1a3c90;
+  --va-official-navy: #15244a;
+  --va-official-muted: #5c6680;
+  --va-official-gray: #e8eaee;
+  --va-official-white: #ffffff;
+}
+
+/* Superficies claras. Conserva el banner inmersivo con imagen. */
+
+.store-home-hero:not(.store-home-hero--immersive),
+.store-home-hero:not(.store-home-hero--immersive)
+.store-home-hero-copy {
+  background: var(--va-official-white);
+  color: var(--va-official-navy);
+}
+
+.store-home-hero:not(.store-home-hero--immersive)
+.store-home-hero-copy h1,
+.store-home-hero:not(.store-home-hero--immersive)
+.store-home-hero-kicker {
+  color: var(--va-official-navy);
+}
+
+.store-home-hero:not(.store-home-hero--immersive)
+.store-home-hero-copy p,
+.store-home-hero:not(.store-home-hero--immersive)
+.store-home-hero-footnote {
+  color: var(--va-official-muted);
+}
+
+.store-home-hero-fallback {
+  background: var(--va-official-gray);
+  color: var(--va-official-blue);
+}
+
+.store-home-hero-fallback strong,
+.store-home-hero-art-period {
+  color: var(--va-official-blue);
+}
+
+.store-home-hero-primary {
+  background-color: var(--va-official-yellow);
+  color: var(--va-official-navy);
+}
+
+.store-home-hero-secondary {
+  color: var(--va-official-blue);
+}
+
+/* Footer corporativo */
+
+.va-footer.store-footer-compact {
+  background: var(--va-official-blue);
+  color: var(--va-official-white);
+}
+
+.va-footer .store-footer-main {
+  display: grid;
+  grid-template-columns:
+    minmax(140px, .9fr)
+    minmax(120px, .8fr)
+    minmax(250px, 1.6fr)
+    minmax(200px, 1.2fr);
+  align-items: start;
+  gap: 28px;
+  padding-top: 36px;
+  padding-bottom: 30px;
+}
+
+.va-footer .va-footer-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.va-footer .va-footer-col h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 5px;
+}
+
+.va-footer .va-footer-col a,
+.va-footer .va-footer-col p,
+.va-footer .va-footer-col span {
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.va-footer .va-footer-col a:hover,
+.va-footer .va-footer-col a:focus-visible {
+  color: var(--va-official-yellow);
+  text-decoration: underline;
+}
+
+.va-footer .store-footer-brand p {
+  color: #ffffff;
+}
+
+.va-footer .store-footer-bottom {
+  color: #ffffff;
+  border-color: rgba(255,255,255,.25);
+}
+
+.va-footer .va-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.va-footer .va-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  gap: 8px;
+}
+
+/* Documentos legales */
+
+.va-policy-document {
+  max-width: 860px;
+  margin: 26px auto;
+  color: var(--va-official-navy);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .va-footer .store-footer-main {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 500px) {
+  .va-footer .store-footer-main {
+    grid-template-columns: minmax(0,1fr);
+    gap: 22px;
+  }
+}
+
+
+/* VA07D-REFINAMIENTO */
+
+/* Catalogo de categorias: distribucion equilibrada */
+.store-home-categories .editorial-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.store-home-categories .editorial-category-tile {
+  min-width: 0;
+  min-height: 190px;
+  padding: 24px;
+  border: 1px solid var(--va-official-gray);
+  border-radius: 6px;
+}
+
+.store-home-categories .editorial-category-tile h3 {
+  font-family: Arial, sans-serif;
+  font-size: clamp(19px, 1.8vw, 25px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.18;
+  text-transform: none;
+  color: var(--va-official-navy);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.store-home-categories .editorial-category-tile p {
+  line-height: 1.55;
+}
+
+.store-home-categories .editorial-category-tile:hover,
+.store-home-categories .editorial-category-tile:focus-visible {
+  background: var(--va-official-gray);
+  color: var(--va-official-navy);
+  border-color: var(--va-official-blue);
+}
+
+.store-home-categories .editorial-category-tile:hover p,
+.store-home-categories .editorial-category-tile:focus-visible p {
+  color: var(--va-official-muted);
+}
+
+.store-home-categories .editorial-category-number {
+  color: var(--va-official-muted);
+}
+
+/* Logo configurable y footer */
+.va-footer .va-footer-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(180px, 100%);
+  max-height: 90px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.va-footer .store-footer-brand {
+  min-width: 0;
+}
+
+.va-footer .store-footer-brand .store-brand-name {
+  font-size: 34px;
+}
+
+.va-footer .store-footer-brand .store-brand-name small {
+  font-size: 12px;
+  color: var(--va-official-yellow);
+}
+
+.va-footer .va-footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.va-footer .va-footer-social > a {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 44px;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.va-footer .va-footer-social > a > svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.va-footer .va-footer-social > a:focus-visible {
+  outline: 2px solid var(--va-official-yellow);
+  outline-offset: 3px;
+}
+
+.editorial-header .store-custom-header-logo {
+  width: auto;
+  max-width: 160px;
+  max-height: 46px;
+  object-fit: contain;
+}
+
+/* Tabletas */
+@media (max-width: 1023px) {
+  .store-home-categories .editorial-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+  .store-home-categories .editorial-category-grid {
+    gap: 8px;
+  }
+
+  .store-home-categories .editorial-category-tile {
+    min-height: 156px;
+    padding: 13px;
+  }
+
+  .store-home-categories .editorial-category-tile h3 {
+    font-size: 15px;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+  }
+
+  .editorial-header .store-custom-header-logo {
+    max-width: 118px;
+    max-height: 38px;
+  }
+
+  .va-footer .va-footer-logo {
+    max-width: 150px;
+    max-height: 75px;
+  }
+}
+
+@media (max-width: 350px) {
+  .store-home-categories .editorial-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

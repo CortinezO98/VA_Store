@@ -1,3 +1,4 @@
+import { BRAND } from '../config/brand'
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, LogIn } from 'lucide-react'
@@ -66,16 +67,16 @@ export default function LoginPage() {
   return (
     <div className="hj-login admin-app-shell">
       <aside className="hj-login-side" aria-hidden="true">
-        <span className="hj-brand-word" style={{ fontSize: 30 }}>HJSTORE<small>VP</small><i>.</i></span>
+        <span className="hj-brand-word" style={{ fontSize: 30 }}>{BRAND.short_name}<small>{BRAND.short_suffix}</small><i>.</i></span>
         <div>
           <h1>Centro de<br />operaciones<i>.</i></h1>
           <p>Catálogo, inventario, ventas web y físicas, caja y reportes en un solo lugar.</p>
         </div>
-        <p className="small" style={{ color: 'rgba(255,255,255,.45)' }}>Acceso exclusivo para el equipo de HJStoreVP.</p>
+        <p className="small" style={{ color: 'rgba(255,255,255,.45)' }}>Acceso exclusivo para el equipo de {BRAND.store_name}.</p>
       </aside>
       <main className="hj-login-main">
         <div className="hj-login-card">
-          <span className="hj-brand-word d-lg-none mb-4 d-inline-block" style={{ color: '#0A0A0A', fontSize: 28 }}>HJSTORE<small style={{ color: '#6B6B66' }}>VP</small><i>.</i></span>
+          <span className="hj-brand-word d-lg-none mb-4 d-inline-block" style={{ color: '#0A0A0A', fontSize: 28 }}>{BRAND.short_name}<small style={{ color: '#6B6B66' }}>{BRAND.short_suffix}</small><i>.</i></span>
           {challenge ? (
             <form onSubmit={handleMfa} className="d-grid gap-3" aria-describedby={error ? 'login-error' : undefined}>
               <div>

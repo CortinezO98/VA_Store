@@ -49,11 +49,11 @@ export default defineConfig(({ command, mode }) => {
     server: {
       port: 5173,
       proxy: {
-        '/api': { target: 'http://localhost:8000', changeOrigin: true },
-        '/sitemap.xml': { target: 'http://localhost:8000', changeOrigin: true },
-        '/robots.txt': { target: 'http://localhost:8000', changeOrigin: true },
-        '/share': { target: 'http://localhost:8000', changeOrigin: true },
-        '/uploads': { target: 'http://localhost:8000', changeOrigin: true },
+        '/api': { target: process.env.VA_BACKEND_PROXY_TARGET || 'http://127.0.0.1:28000', changeOrigin: true },
+        '/sitemap.xml': { target: process.env.VA_BACKEND_PROXY_TARGET || 'http://127.0.0.1:28000', changeOrigin: true },
+        '/robots.txt': { target: process.env.VA_BACKEND_PROXY_TARGET || 'http://127.0.0.1:28000', changeOrigin: true },
+        '/share': { target: process.env.VA_BACKEND_PROXY_TARGET || 'http://127.0.0.1:28000', changeOrigin: true },
+        '/uploads': { target: process.env.VA_BACKEND_PROXY_TARGET || 'http://127.0.0.1:28000', changeOrigin: true },
       },
     },
   }

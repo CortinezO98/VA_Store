@@ -1,3 +1,4 @@
+import { BRAND } from '../../config/brand'
 import { formatCOP } from '../../utils/currency'
 import { useEffect, useMemo, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
@@ -59,9 +60,9 @@ export default function ProductPage() {
   useEffect(() => {
     if (!product) return
     const canonical = `${window.location.origin}/producto/${encodeURIComponent(product.slug)}`
-    const description = String(product.description || `Compra ${product.name} en HJStoreVP.`)
+    const description = String(product.description || `Compra ${product.name} en ${BRAND.store_name}.`)
       .replace(/\s+/g, ' ').slice(0, 155)
-    const title = `${product.name} | HJStoreVP`
+    const title = `${product.name} | ${BRAND.store_name}`
     document.title = title
     updateMeta('name', 'description', description)
     updateMeta('name', 'robots', 'index,follow')
@@ -192,7 +193,7 @@ export default function ProductPage() {
 
   const shareProduct = async () => {
     const link = `${window.location.origin}/share/product/${encodeURIComponent(product.slug)}`
-    const data = { title: product.name, text: `Mira ${product.name} en HJStoreVP`, url: link }
+    const data = { title: product.name, text: `Mira ${product.name} en ${BRAND.store_name}`, url: link }
     try {
       if (navigator.share) {
         await navigator.share(data)

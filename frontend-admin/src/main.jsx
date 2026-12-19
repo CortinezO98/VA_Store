@@ -10,6 +10,7 @@ import 'sweetalert2/dist/sweetalert2.min.css'
 import './index.css'
 import './admin-bootstrap.css'
 import './admin-theme.css'
+import './va-brand.css'
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 1000 * 60 * 2 } },

@@ -1,8 +1,9 @@
+import { BRAND } from '../../config/brand'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 const TITLES = {
-  '/': 'Tienda de moda y accesorios',
+  '/': 'Tienda virtual',
   '/catalogo': 'Catálogo de productos',
   '/carrito': 'Mi carrito',
   '/favoritos': 'Mis favoritos',
@@ -12,7 +13,7 @@ const TITLES = {
   '/mi-cuenta': 'Mi cuenta y pedidos',
   '/pago-confirmado': 'Estado de mi pago',
 }
-export const DEFAULT_DESCRIPTION = 'Descubre gorras, perfumes, relojes, bolsos y accesorios en HJStoreVP. Explora el catálogo y compra en Colombia.'
+export const DEFAULT_DESCRIPTION = BRAND.seo_description
 const PRIVATE_ROUTES = new Set(['/carrito', '/favoritos', '/checkout', '/login', '/registro', '/mi-cuenta', '/pago-confirmado'])
 
 export function updateMeta(attribute, name, value) {
@@ -62,12 +63,12 @@ export default function StoreMetadata() {
       [...params.keys()].every((key) => key === 'categoria')
     const categoryName = categorySlug.replace(/-/g, ' ')
     const description = categorySlug
-      ? `Descubre ${categoryName} en HJStoreVP. Explora referencias, precios y disponibilidad para comprar en Colombia.`
+      ? `Descubre ${categoryName} en ${BRAND.store_name}. Explora referencias, precios y disponibilidad para comprar en Colombia.`
       : DEFAULT_DESCRIPTION
     const title = product ? 'Detalle de producto'
       : categorySlug ? `${categoryName} | Catálogo`
-      : TITLES[pathname] || 'Moda y accesorios'
-    document.title = `${title} | HJStoreVP`
+      : TITLES[pathname] || 'Tienda virtual'
+    document.title = `${title} | ${BRAND.store_name}`
     updateMeta('name', 'description', description)
     updateMeta('name', 'robots', PRIVATE_ROUTES.has(pathname) || pathname === '/catalogo' && !!search && !categoryOnly
       ? 'noindex,follow' : 'index,follow')

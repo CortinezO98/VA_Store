@@ -7,6 +7,7 @@ import App from './App'
 import './index.css'
 import './storefront-polish.css'
 import './catalog-redesign.css'
+import './va-brand.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {
