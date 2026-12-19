@@ -42,7 +42,23 @@ def test_register_cart_login_checkout_without_payment():
             page.locator("#register-email").fill(email)
             page.locator("#register-password").fill(password)
             page.locator("#register-confirm").fill(password)
-            page.get_by_role("button", name="CREAR CUENTA").click()
+            policy = page.request.get(
+                API + "/api/v1/auth/registration-policy"
+            )
+
+            assert policy.status == 200
+            assert policy.json().get("available") is True
+
+            consent = page.locator("form input[type=checkbox]")
+            expect(consent).to_have_count(1)
+            expect(consent).to_be_visible()
+            consent.check()
+
+            submit = page.get_by_role(
+                "button", name="CREAR CUENTA"
+            )
+            expect(submit).to_be_enabled(timeout=15000)
+            submit.click()
             expect(page).to_have_url(STORE + "/mi-cuenta")
             token = page.evaluate("() => sessionStorage.getItem('access_token')")
             assert token, "Registro no creó sesión utilizable"

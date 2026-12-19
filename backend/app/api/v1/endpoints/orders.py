@@ -5,12 +5,12 @@ Crea la orden, reserva el stock y espera confirmación de pago.
 from fastapi import Request, APIRouter, Depends, HTTPException, Header, status
 from pydantic import Field, model_validator
 from sqlalchemy import update
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session, joinedload
 from typing import List, Optional
 from datetime import datetime, timedelta
 from decimal import Decimal
-import secrets, hashlib, json, re
+import secrets, hashlib, json, re, time
 
 from app.db.session import get_db
 from app.core.deps import get_current_user, require_admin
@@ -191,6 +191,64 @@ def create_web_order(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    """Checkout idempotente con reintentos transaccionales acotados."""
+    customer_id = current_user.id
+    quota_consumed = False
+
+    def consume_quota():
+        nonlocal quota_consumed
+        if not quota_consumed:
+            hit_rate_limit(
+                request, "web-orders", 10, 3600,
+                identity=customer_id,
+            )
+            quota_consumed = True
+
+    for attempt in range(3):
+        try:
+            return _create_web_order_once(
+                data=data,
+                idempotency_key=idempotency_key,
+                db=db,
+                customer_id=customer_id,
+                consume_quota=consume_quota,
+            )
+        except OperationalError as exc:
+            args = getattr(exc.orig, "args", ())
+            code = args[0] if args else None
+
+            # MariaDB/MySQL: lock wait timeout o deadlock.
+            if code not in (1205, 1213):
+                raise
+
+            # Nunca continuar con una transaccion abortada.
+            db.rollback()
+
+            if attempt == 2:
+                raise HTTPException(
+                    status_code=503,
+                    detail=(
+                        "El pedido no pudo completarse temporalmente. "
+                        "Reintenta con la misma clave."
+                    ),
+                    headers={"Retry-After": "1"},
+                ) from exc
+
+            # Espera breve y variable para reducir nuevas colisiones.
+            time.sleep(
+                0.05 * (2 ** attempt)
+                + secrets.randbelow(26) / 1000
+            )
+
+
+def _create_web_order_once(
+    *,
+    data: WebOrderCreate,
+    idempotency_key: str,
+    db: Session,
+    customer_id: int,
+    consume_quota,
+):
     """Exige una clave única por intención de compra; reintentos no crean stock extra."""
     if not re.fullmatch(r"[A-Za-z0-9_-]{16,80}", idempotency_key):
         raise HTTPException(status_code=400, detail="Idempotency-Key inválida")
@@ -201,17 +259,17 @@ def create_web_order(
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     # Serializar checkout por cliente. Las lecturas con bloqueo son actuales
     # incluso bajo REPEATABLE READ de MariaDB (la autenticación ya leyó la BD).
-    db.query(User.id).filter(User.id == current_user.id).with_for_update().one()
+    db.query(User.id).filter(User.id == customer_id).with_for_update().one()
     replayed = _replayed_order(
-        db, customer_id=current_user.id, key=idempotency_key, digest=digest,
+        db, customer_id=customer_id, key=idempotency_key, digest=digest,
     )
     if replayed is not None:
         return replayed
 
     # Los reintentos idempotentes confirmados no consumen otra cuota.
-    hit_rate_limit(request, "web-orders", 10, 3600, identity=current_user.id)
+    consume_quota()
     pending = db.query(Order.id).filter(
-        Order.customer_id == current_user.id,
+        Order.customer_id == customer_id,
         Order.channel == OrderChannel.WEB,
         Order.status == OrderStatus.PENDING,
     ).order_by(Order.id).limit(3).with_for_update().all()
@@ -223,7 +281,7 @@ def create_web_order(
     # confirma, el perdedor devuelve el pedido original sin reservar stock.
     order = Order(
         order_number=generate_order_number(),
-        customer_id=current_user.id,
+        customer_id=customer_id,
         idempotency_key=idempotency_key,
         idempotency_hash=digest,
         channel=OrderChannel.WEB,
@@ -240,7 +298,7 @@ def create_web_order(
     except IntegrityError:
         db.rollback()
         replayed = _replayed_order(
-            db, customer_id=current_user.id,
+            db, customer_id=customer_id,
             key=idempotency_key, digest=digest,
         )
         if replayed is not None:
@@ -306,7 +364,7 @@ def create_web_order(
     discount = Decimal("0")
     if data.coupon_code:
         coupon, discount = evaluate_coupon(
-            db, data.coupon_code, subtotal, current_user.id, lock=True
+            db, data.coupon_code, subtotal, customer_id, lock=True
         )
     if discount != data.discount_confirmed:
         raise HTTPException(
@@ -341,7 +399,7 @@ def create_web_order(
     }
     if coupon is not None:
         db.add(CouponRedemption(
-            coupon_id=coupon.id, order_id=order.id, customer_id=current_user.id,
+            coupon_id=coupon.id, order_id=order.id, customer_id=customer_id,
             code_snapshot=coupon.code, discount_amount=discount,
         ))
 

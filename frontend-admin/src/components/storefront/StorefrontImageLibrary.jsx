@@ -8,6 +8,7 @@ const API_URL = import.meta.env.VITE_API_URL || ''
 const imageSrc = value => value?.startsWith('/') ? `${API_URL}${value}` : value
 
 export function collectStorefrontImages(settings = {}) {
+  settings = settings ?? {}
   const result = new Map()
   const add = (url, source) => {
     if (typeof url !== 'string' || !url.trim()) return

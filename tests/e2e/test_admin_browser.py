@@ -3,6 +3,11 @@
 Requiere docker-compose.e2e.yml y e2e_seed.py, y detiene cualquier
 solicitud que intente publicar portada o salir de puertos E2E locales.
 """
+import base64
+from collections import deque
+import hashlib
+import hmac
+import time
 from urllib.parse import urlsplit
 
 import pytest
@@ -23,7 +28,13 @@ def _assert_e2e_services(request):
         "email": "e2e-superadmin@example.com", "password": PASSWORD,
     })
     assert response.status == 200
-    assert response.json().get("user_role") == "super_admin"
+    data = response.json()
+    if data.get("mfa_required") is True:
+        assert bool(data.get("challenge_token"))
+        assert not data.get("access_token")
+    else:
+        assert data.get("user_role") == "super_admin"
+        assert data.get("mfa_setup_required") is True
 
 
 def _context(browser, viewport):
@@ -49,13 +60,159 @@ def _context(browser, viewport):
     return context
 
 
-def _login(page, email):
+# Codigos de recuperacion sinteticos, solo en memoria.
+_RECOVERY = deque()
+
+
+def _totp(secret):
+    key = base64.b32decode(
+        secret + "=" * (-len(secret) % 8),
+        casefold=True,
+    )
+    counter = (int(time.time()) // 30).to_bytes(8, "big")
+    digest = hmac.new(key, counter, hashlib.sha1).digest()
+    offset = digest[-1] & 15
+    value = int.from_bytes(digest[offset:offset + 4], "big") & 0x7fffffff
+    return f"{value % 1000000:06d}"
+
+
+def _post_response(page, endpoint, click):
+    with page.expect_response(
+        lambda r: r.url == API + "/api/v1/auth" + endpoint
+        and r.request.method == "POST",
+        timeout=15000,
+    ) as pending:
+        click()
+
+    response = pending.value
+
+    if response.status != 200:
+        raise AssertionError(f"Auth E2E {endpoint}: HTTP {response.status}")
+
+    return response.json()
+
+
+def _credentials(page, email):
     page.goto("/login")
-    page.get_by_label("Correo electrónico").fill(email)
-    page.get_by_label("Contraseña", exact=True).fill(PASSWORD)
-    page.get_by_role("button", name="Ingresar", exact=True).click()
+    page.locator("#login-email").fill(email)
+    page.locator("#login-password").fill(PASSWORD)
+
+    return _post_response(
+        page,
+        "/login",
+        page.get_by_role(
+            "button", name="Ingresar", exact=True
+        ).click,
+    )
+
+
+def _login(page, email):
+    assert email in (
+        "e2e-superadmin@example.com",
+        "e2e-seller@example.com",
+    )
+
+    data = _credentials(page, email)
+
+    if email == "e2e-superadmin@example.com":
+
+        if data.get("mfa_setup_required") is True:
+            assert data.get("user_role") == "super_admin"
+
+            expect(page).to_have_url(
+                ADMIN + "/configurar-mfa", timeout=15000
+            )
+
+            page.locator("#enroll-password").fill(PASSWORD)
+
+            enrollment = _post_response(
+                page,
+                "/me/mfa/setup",
+                page.get_by_role(
+                    "button",
+                    name="Configurar segundo factor",
+                ).click,
+            )
+
+            page.locator("#enroll-code").fill(
+                _totp(enrollment["secret"])
+            )
+
+            confirmation = _post_response(
+                page,
+                "/me/mfa/confirm",
+                page.get_by_role(
+                    "button",
+                    name="Activar segundo factor",
+                ).click,
+            )
+
+            codes = confirmation.get("recovery_codes", [])
+
+            if confirmation.get("enabled") is not True or len(set(codes)) != 10:
+                raise AssertionError("Enrolamiento MFA no confirmado")
+
+            _RECOVERY.extend(codes)
+
+            page.get_by_role(
+                "button", name="He guardado mis", exact=False
+            ).click()
+
+            expect(page).to_have_url(
+                ADMIN + "/login", timeout=15000
+            )
+
+            data = _credentials(page, email)
+
+        assert data.get("mfa_required") is True
+        assert bool(data.get("challenge_token"))
+        assert not data.get("access_token")
+
+        if not _RECOVERY:
+            raise AssertionError(
+                "MFA ya enrolado; iniciar base E2E limpia"
+            )
+
+        page.locator("#mfa-code").fill(_RECOVERY.popleft())
+
+        verified = _post_response(
+            page,
+            "/mfa/verify",
+            page.get_by_role(
+                "button", name="Verificar e ingresar"
+            ).click,
+        )
+
+        assert verified.get("user_role") == "super_admin"
+
+    else:
+        assert data.get("user_role") == "seller"
+        assert not data.get("mfa_required")
+        assert not data.get("mfa_setup_required")
+
     expect(page).to_have_url(ADMIN + "/", timeout=15000)
-    assert page.evaluate("() => Boolean(sessionStorage.getItem('access_token'))")
+
+    assert page.evaluate(
+        "() => Boolean(sessionStorage.getItem('access_token'))"
+    )
+
+    if email == "e2e-superadmin@example.com":
+        token = page.evaluate(
+            "() => sessionStorage.getItem('access_token')"
+        )
+
+        result = page.request.get(
+            API + "/api/v1/auth/me/mfa",
+            headers={"Authorization": "Bearer " + token},
+        )
+
+        assert result.status == 200
+
+        info = result.json()
+
+        assert info.get("enabled") is True
+        assert info.get("required") is True
+        assert info.get("recovery_codes_remaining") == len(_RECOVERY)
 
 
 def test_superadmin_designer_draft_does_not_publish():

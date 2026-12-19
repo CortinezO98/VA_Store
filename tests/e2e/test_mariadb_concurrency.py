@@ -29,10 +29,20 @@ def request(method, path, data=None, token=None, key=None):
 
 def register_customer():
     email = "e2e-race-" + uuid.uuid4().hex[:16] + "@example.com"
+    policy_status, policy = request(
+        "GET", "/api/v1/auth/registration-policy"
+    )
+    assert policy_status == 200
+    assert policy.get("available") is True
+    assert isinstance(policy.get("version"), str)
+    assert len(policy["version"]) == 64
+
     code, data = request("POST", "/api/v1/auth/register", {
         "full_name": "Comprador E2E",
         "email": email,
         "password": "E2E-Password-12345",
+        "accepts_data_policy": True,
+        "data_policy_version": policy["version"],
     })
     assert code == 201, f"Registro E2E rechazado: HTTP {code}"
     return data["access_token"]

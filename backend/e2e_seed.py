@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from app.db.session import Base, SessionLocal, engine
 from app.models.models import Inventory, Location, LocationType, Order, Product, ShippingRate, User, UserRole
+from app.models.models import StorefrontSettings
 from app.core.security import hash_password
 
 
@@ -87,6 +88,25 @@ def main():
                 ))
             elif user.role != role:
                 raise RuntimeError("Rol sintético incompatible; reiniciar contenedor E2E")
+        # Politica ficticia exclusiva de E2E.
+        # No se crean consentimientos artificiales.
+        db.flush()
+        admin = db.query(User).filter_by(email="e2e-superadmin@example.com").one()
+        policy = "Politica ficticia exclusiva de pruebas HJStoreVP E2E."
+        settings_row = db.get(StorefrontSettings, 1)
+        if settings_row is None:
+            db.add(StorefrontSettings(
+                id=1,
+                settings_data={"privacy_policy": policy},
+                updated_by=admin.id,
+            ))
+        else:
+            data = dict(settings_row.settings_data or {})
+            current = data.get("privacy_policy")
+            if current and current != policy:
+                raise RuntimeError("Politica inesperada; no se sobrescribe")
+            data["privacy_policy"] = policy
+            settings_row.settings_data = data
         db.commit()
         print(json.dumps({"seed": "isolated", "products": rows, "shipping_rate_id": rate.id,
                           "synthetic_users": [email for email, _ in synthetic_users]}))

@@ -140,8 +140,22 @@ def test_home_designer_create_and_delete_unsaved_section_without_publication():
             remove = page.get_by_role("button", name="Eliminar sección")
             expect(remove).to_have_count(1)
             remove.click()
-            # Confirmación accesible propia del panel (sustituye window.confirm).
-            confirm = page.get_by_role("alertdialog")
+            # SweetAlert2 expone una confirmación modal con rol dialog.
+            confirm = page.get_by_role(
+                "dialog", name="Eliminar sección", exact=True
+            )
+            expect(confirm).to_be_visible(timeout=5000)
+            expect(confirm).to_have_attribute("aria-modal", "true")
+            cancel = confirm.get_by_role("button", name="Cancelar", exact=True)
+            expect(cancel).to_be_focused()
+
+            # Cancelar debe conservar la sección y el borrador privado.
+            cancel.click()
+            expect(confirm).to_be_hidden()
+            expect(remove).to_have_count(1)
+
+            # Confirmar debe eliminar exclusivamente la sección del borrador.
+            remove.click()
             expect(confirm).to_be_visible(timeout=5000)
             expect(confirm.get_by_role("button", name="Cancelar")).to_be_focused()
             confirm.get_by_role("button", name="Eliminar", exact=True).click()
